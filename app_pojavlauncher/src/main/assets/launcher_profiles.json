@@ -1,9 +1,9 @@
 {
   "profiles": {
-    "(Default)": {
-      "name": "(Default)",
-      "lastVersionId": "1.7.10"
+    "Zein Client": {
+      "name": "Zein Client 1.21.1",
+      "lastVersionId": "fabric-loader-0.16.14-1.21.1"
     }
   },
-  "selectedProfile": "(Default)"
+  "selectedProfile": "Zein Client"
 }
