@@ -26,7 +26,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           validate-wrappers: false
-          gradle-version: "8.10.2"
+          gradle-version: "8.12.1"
 
       - name: Build ZeinClient Mod JAR
         run: |
