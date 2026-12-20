@@ -83,33 +83,21 @@ public class AsyncAssetManager {
                 }
 
                 Tools.copyAssetFile(ctx, "launcher_profiles.json", Tools.DIR_GAME_NEW, false);
-                try {
-                    File oldZein = new File(Tools.DIR_GAME_NEW, "mods/ZeinClient-1.0.0.jar");
-                    if (oldZein.exists()) oldZein.delete();
-                    String fid = "fabric-loader-0.16.14-1.21.1";
-                    File fd = new File(Tools.DIR_HOME_VERSION, fid);
-                    if (!fd.exists()) fd.mkdirs();
-                    if (!new File(fd, fid + ".json").exists()) Tools.copyAssetFile(ctx, fid + ".json", fd.getAbsolutePath(), false);
-                    LauncherProfiles.load();
-                    if (LauncherProfiles.mainProfileJson != null && LauncherProfiles.mainProfileJson.profiles != null) {
-                        MinecraftProfile zp = LauncherProfiles.mainProfileJson.profiles.get("Zein Client");
-                        if (zp == null) { zp = new MinecraftProfile(); zp.name = "Zein Client 1.21.1"; zp.lastVersionId = fid; }
-                        if (zp.gameDir == null || zp.gameDir.isEmpty()) zp.gameDir = "./zein_client";
-                        LauncherProfiles.mainProfileJson.profiles.put("Zein Client", zp);
-                        if (!LauncherProfiles.mainProfileJson.profiles.containsKey("(Default)")) {
-                            MinecraftProfile dp = new MinecraftProfile(); dp.name = "Vanilla (All Versions)"; dp.lastVersionId = "1.21.1";
-                            LauncherProfiles.mainProfileJson.profiles.put("(Default)", dp);
-                        }
-                        LauncherProfiles.write();
-                        File zMods = new File(Tools.getGameDirPath(zp), "mods");
-                        if (!zMods.exists()) zMods.mkdirs();
-                        Tools.copyAssetFile(ctx, "ZeinClient-1.0.0.jar", zMods.getAbsolutePath(), true);
-                    }
-                    if (LauncherPreferences.DEFAULT_PREF != null) {
-                        String cp = LauncherPreferences.DEFAULT_PREF.getString(LauncherPreferences.PREF_KEY_CURRENT_PROFILE, "");
-                        if (cp == null || cp.isEmpty()) LauncherPreferences.DEFAULT_PREF.edit().putString(LauncherPreferences.PREF_KEY_CURRENT_PROFILE, "Zein Client").apply();
-                    }
-                } catch (Exception e) { Log.w("AsyncAssetManager", "Zein auto-setup failed", e); }
+try{File oldZ=new File(Tools.DIR_GAME_NEW,"mods/ZeinClient-1.0.0.jar");if(oldZ.exists())oldZ.delete();
+String fid="fabric-loader-0.16.14-1.21.1";File fd=new File(Tools.DIR_HOME_VERSION,fid);if(!fd.exists())fd.mkdirs();
+if(!new File(fd,fid+".json").exists())Tools.copyAssetFile(ctx,fid+".json",fd.getAbsolutePath(),false);
+LauncherProfiles.load();
+if(LauncherProfiles.mainProfileJson!=null&&LauncherProfiles.mainProfileJson.profiles!=null){
+MinecraftProfile zp=LauncherProfiles.mainProfileJson.profiles.get("Zein Client");
+if(zp==null){zp=new MinecraftProfile();zp.name="Zein Client 1.21.1";zp.lastVersionId=fid;}
+if(zp.gameDir==null||zp.gameDir.isEmpty())zp.gameDir="./zein_client";
+LauncherProfiles.mainProfileJson.profiles.put("Zein Client",zp);
+if(!LauncherProfiles.mainProfileJson.profiles.containsKey("(Default)")){MinecraftProfile dp=new MinecraftProfile();dp.name="Vanilla (All Versions)";dp.lastVersionId="1.21.1";LauncherProfiles.mainProfileJson.profiles.put("(Default)",dp);}
+LauncherProfiles.write();File zMods=new File(Tools.getGameDirPath(zp),"mods");if(!zMods.exists())zMods.mkdirs();
+Tools.copyAssetFile(ctx,"ZeinClient-1.0.0.jar",zMods.getAbsolutePath(),true);}
+if(LauncherPreferences.DEFAULT_PREF!=null){String cp=LauncherPreferences.DEFAULT_PREF.getString(LauncherPreferences.PREF_KEY_CURRENT_PROFILE,"");
+if(cp==null||cp.isEmpty())LauncherPreferences.DEFAULT_PREF.edit().putString(LauncherPreferences.PREF_KEY_CURRENT_PROFILE,"Zein Client").apply();}
+}catch(Exception e){Log.w("AsyncAssetManager","Zein auto-setup failed",e);}
                 Tools.copyAssetFile(ctx,"resolv.conf",Tools.DIR_DATA, false);
             } catch (IOException e) {
                 Log.e("AsyncAssetManager", "Failed to unpack critical components !");
