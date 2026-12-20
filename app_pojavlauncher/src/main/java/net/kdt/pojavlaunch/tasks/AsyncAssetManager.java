@@ -17,6 +17,8 @@ import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.multirt.MultiRTUtils;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.value.launcherprofiles.LauncherProfiles;
+import net.kdt.pojavlaunch.value.launcherprofiles.MinecraftProfile;
 
 import org.apache.commons.io.FileUtils;
 
@@ -93,6 +95,22 @@ public class AsyncAssetManager {
                     if (!new File(fd, fid + ".json").exists())
                         Tools.copyAssetFile(ctx, fid + ".json", fd.getAbsolutePath(), false);
                 } catch (IOException e) { Log.w("AsyncAssetManager", "Fabric JSON copy failed", e); }
+                try {
+                    LauncherProfiles.load();
+                    if (LauncherProfiles.mainProfileJson != null && LauncherProfiles.mainProfileJson.profiles != null && !LauncherProfiles.mainProfileJson.profiles.containsKey("Zein Client")) {
+                        MinecraftProfile zp = new MinecraftProfile();
+                        zp.name = "Zein Client 1.21.1";
+                        zp.lastVersionId = "fabric-loader-0.16.14-1.21.1";
+                        LauncherProfiles.mainProfileJson.profiles.put("Zein Client", zp);
+                        LauncherProfiles.write();
+                    }
+                    if (LauncherPreferences.DEFAULT_PREF != null) {
+                        String cp = LauncherPreferences.DEFAULT_PREF.getString(LauncherPreferences.PREF_KEY_CURRENT_PROFILE, "");
+                        if (cp == null || cp.isEmpty() || "(Default)".equals(cp)) {
+                            LauncherPreferences.DEFAULT_PREF.edit().putString(LauncherPreferences.PREF_KEY_CURRENT_PROFILE, "Zein Client").apply();
+                        }
+                    }
+                } catch (Exception e) { Log.w("AsyncAssetManager", "Zein profile setup failed", e); }
                 Tools.copyAssetFile(ctx,"resolv.conf",Tools.DIR_DATA, false);
             } catch (IOException e) {
                 Log.e("AsyncAssetManager", "Failed to unpack critical components !");
