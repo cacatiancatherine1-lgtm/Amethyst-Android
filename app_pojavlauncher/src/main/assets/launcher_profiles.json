@@ -2,7 +2,12 @@
   "profiles": {
     "Zein Client": {
       "name": "Zein Client 1.21.1",
-      "lastVersionId": "fabric-loader-0.16.14-1.21.1"
+      "lastVersionId": "fabric-loader-0.16.14-1.21.1",
+      "gameDir": "./zein_client"
+    },
+    "(Default)": {
+      "name": "Vanilla (All Versions)",
+      "lastVersionId": "1.21.1"
     }
   },
   "selectedProfile": "Zein Client"
