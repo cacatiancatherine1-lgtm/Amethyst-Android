@@ -94,6 +94,8 @@ if(zp.gameDir==null||zp.gameDir.isEmpty())zp.gameDir="./zein_client";
 LauncherProfiles.mainProfileJson.profiles.put("Zein Client",zp);
 if(!LauncherProfiles.mainProfileJson.profiles.containsKey("(Default)")){MinecraftProfile dp=new MinecraftProfile();dp.name="Vanilla (All Versions)";dp.lastVersionId="1.21.1";LauncherProfiles.mainProfileJson.profiles.put("(Default)",dp);}
 LauncherProfiles.write();File zMods=new File(Tools.getGameDirPath(zp),"mods");if(!zMods.exists())zMods.mkdirs();
+Tools.copyAssetFile(ctx,"fabric-api-0.116.0+1.21.1.jar",zMods.getAbsolutePath(),false);
+Tools.copyAssetFile(ctx,"ViaFabricPlus-3.4.9.jar",zMods.getAbsolutePath(),false);
 Tools.copyAssetFile(ctx,"ZeinClient-1.0.0.jar",zMods.getAbsolutePath(),true);}
 if(LauncherPreferences.DEFAULT_PREF!=null){String cp=LauncherPreferences.DEFAULT_PREF.getString(LauncherPreferences.PREF_KEY_CURRENT_PROFILE,"");
 if(cp==null||cp.isEmpty())LauncherPreferences.DEFAULT_PREF.edit().putString(LauncherPreferences.PREF_KEY_CURRENT_PROFILE,"Zein Client").apply();}

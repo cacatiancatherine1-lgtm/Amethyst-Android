@@ -77,6 +77,9 @@ jobs:
         run: |
           curl -fsSL "https://meta.fabricmc.net/v2/versions/loader/1.21.1/0.16.14/profile/json" \
             -o app_pojavlauncher/src/main/assets/fabric-loader-0.16.14-1.21.1.json
+          curl -fsSL "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.116.0%2B1.21.1/fabric-api-0.116.0%2B1.21.1.jar" -o app_pojavlauncher/src/main/assets/fabric-api-0.116.0+1.21.1.jar
+          VFP_URL=$(curl -fsSL https://api.modrinth.com/v2/version/9aI7gGPn | jq -r .files[0].url)
+          curl -fsSL "$VFP_URL" -o app_pojavlauncher/src/main/assets/ViaFabricPlus-3.4.9.jar
           ls -la app_pojavlauncher/src/main/assets/ZeinClient-1.0.0.jar app_pojavlauncher/src/main/assets/fabric-loader-0.16.14-1.21.1.json
 
       - uses: gradle/actions/setup-gradle@v4
