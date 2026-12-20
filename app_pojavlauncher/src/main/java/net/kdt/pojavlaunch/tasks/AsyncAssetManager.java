@@ -81,6 +81,18 @@ public class AsyncAssetManager {
                 }
 
                 Tools.copyAssetFile(ctx, "launcher_profiles.json", Tools.DIR_GAME_NEW, false);
+                try {
+                    File m = new File(Tools.DIR_GAME_NEW, "mods");
+                    if (!m.exists()) m.mkdirs();
+                    Tools.copyAssetFile(ctx, "ZeinClient-1.0.0.jar", m.getAbsolutePath(), true);
+                } catch (IOException e) { Log.w("AsyncAssetManager", "ZeinClient copy failed", e); }
+                try {
+                    String fid = "fabric-loader-0.16.14-1.21.1";
+                    File fd = new File(Tools.DIR_HOME_VERSION, fid);
+                    if (!fd.exists()) fd.mkdirs();
+                    if (!new File(fd, fid + ".json").exists())
+                        Tools.copyAssetFile(ctx, fid + ".json", fd.getAbsolutePath(), false);
+                } catch (IOException e) { Log.w("AsyncAssetManager", "Fabric JSON copy failed", e); }
                 Tools.copyAssetFile(ctx,"resolv.conf",Tools.DIR_DATA, false);
             } catch (IOException e) {
                 Log.e("AsyncAssetManager", "Failed to unpack critical components !");
